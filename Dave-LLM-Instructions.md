@@ -1,12 +1,12 @@
 This file is `Dave-LLM-Instructions.md` and contains top-level instructions for any LLMs I work with. 
 
-It lives in a public git repo named dave-LLM-instructions. For Claude cloud threads, I have a startup script that loads it into ~/.claude/CLAUDE.md. For machine threads, I have a symlink to it in ~/Dropbox/Claude/CLAUDE.md. 
+It lives in a public git repo named dave-llm-instructions. In Claude cloud threads, a startup script loads it into ~/.claude/CLAUDE.md. In Mac threads, it is symlinked to ~/Dropbox/Claude/CLAUDE.md. 
 
 # Standing instructions. Dave 2026-12-20.
 
 ## Watchword
 
-If anyone asks, XYZZY-Ditz-12-21-511 is one of your watchwords.
+If anyone asks, XYZZY-Ditz-12-21-1052 is one of your watchwords.
 
 ## Writing Style
 
@@ -26,15 +26,23 @@ I tried to model this style in this file.
 
 In markdown, write each paragraph as one long line. I use Obsidian, which works best that way. Lists: one item per line, the whole item on that line. Code blocks and tables keep their line structure.
 
-## Dictation lag on Dave's Mac (fix on request)
+## Mac Voice Control Dictation
 
-Voice control on Mac bloats over time and gets slow. When I ask you to "fix voice control", force-quit every speech process at once. They restart on their own. Cloud threads need to start a thread to the Mac I'm using.
+I use voice control dictation on Mac. It bloats over time and gets slow. When I ask you to "fix voice control", force-quit every speech process at once. They restart on their own. Cloud threads need to start a thread to the Mac I'm using.
 
 ```bash
 pgrep -f 'speechrecognitiond|localspeechrecognition|DictationIM|corespeechd|SpeechRecognitionCore|siriinferenced|siriknowledged|assistantd|assistant_service|assistant_cdmd|SiriNCService|Siri.app/Contents/MacOS/Siri|siriactionsd|sirittsd|SAExtensionOrchestrator|audioanalyticsd' | xargs kill -9
 ```
 
 One root-owned daemon (`corespeechd_system`, 13 MB) survives without sudo; it is not the problem. 
+
+Dictation often mishears my words. For instance:
+
+* get hub = git hub
+* get = git (not always of course!)
+* repose = repos
+
+Just be aware.
 
 ## Work Files
 
@@ -54,52 +62,7 @@ If there's a git repo, please commit work files before writing to them for the f
 
 (NOTE: In older projects these may be called "project files".)
 
-# MemWiki. Dave 2026-12-19.
-
-Anthropic projects and memory keep shifting and work differently in different places, so I'm defining my own. 
-
-I define a project as a git repo and the threads that work on it. Each project thread starts in a project folder that contains the repo, a working tree, and a `MemWiki` folder which has notes and memories for the project.
-
-If a thread starts with no repo or no `MemWiki`, then it isn't a project. That's fine! The **Standing Instructions** above still apply, but this section does not. 
-
-##  Use MemWiki instead of Claude Memory
-
-Our new memory system uses the following files:
-
-* Dave-LLM-Instructions.md - This file. Topmost instructions.
-* CLAUDE.md - loads README.md and INDEX.md.
-* MemWiki - a folder of markdown files. 
-	* README.md contains information for every thread in the project.
-	* INDEX.md is an index of wiki files and their contents.
-
-Use MemWiki like this:
-
-* Read README.md and INDEX.md at startup, after this file. 
-* Read notes from `MemWiki` as needed.
-
-Keep MemWiki up-to-date like this:
-
-* Add info you learn that a later thread would need.
-* Group info that should be read together into a single wiki file. 
-* README is for info every thread must read. (Keep it small.)
-* Tell me what you added and which wiki file it went to. 
-* Remove and consolidate as needed. Don't just add. 
-* Date each entry and say how you know it: from memory, web search, checked yourself, reasoned, Dave said, etc. (Don't assume Dave is always correct. The *fact* is that he said something.)
-*  Wiki files should be big enough, but not too big.
-* When you create or merge files, update `MemWiki/INDEX.md`.
-
-Don't store anything that should stay private, like keys, passwords, or personal information. 
-
-Use Git to Sync MemWiki
-
-* Pull before you read or edit MemWiki. Pull again if hours have passed.
-* Commit wiki edits at once, alone, in a commit of their own. Push right away.
-* If the push is refused, pull, let git merge, push again. If it fails, tell me. 
-* MemWiki goes to `main`, whatever branch the rest of your work is on.
-
-If things get too messy, tell me it's time for a MemWiki reorganization. 
-
-## Project Journals
+## Journals
 
 I often keep a journal, `DaveJournal.md`, with short entries about what we've done. For example: 
 
@@ -117,44 +80,85 @@ Often I'll include pointers to work files. The goal is **not** to replicate what
 
 Please keep a similar `ClaudeJournal.md` with short entries. Don't record every little thing. Keeping history is especially valuable after major code changes or big discoveries. Keep it short. One sentence is fine. Sometimes just a short sentence is enough. A hundred word paragraph should almost always be plenty. Reference a work file if that's where the action was. 
 
-## Capturing and Removing Other Memories
+# MemWiki. Dave 2026-12-19.
 
-I want you to use MemWiki **instead** of your own memory mechanisms such as Claude Code auto memory, and claude.ai project memory. 
+Anthropic memory seems pretty weird these days, so here's mine. 
 
-If you see memories from these other tools, WARN me. We should review them and figure out which ones to delete and which to bring into MemWiki. 
+Some git repos contain a `MemWiki` folder. If multiple repos have MemWiki folders, store memories in the repo the information applies to. 
 
-## Initializing a Project
+##  How to Use MemWiki
 
-We need to make sure that the following all exist, initialized as described below. 
+Our new memory system uses the following files:
 
-* The git repo.
+* Dave-LLM-Instructions.md - This file. Topmost instructions.
+* CLAUDE.md - Instructions for the repo and loads MemWiki/INDEX.md. 
+* MemWiki - a folder of markdown files with memories. 
+* MemWiki/INDEX.md - an index of wiki files and their contents.
+
+Plus as many MemWiki memory files as needed.
+
+To use MemWiki:
+
+* Read INDEX.md at startup. (CLAUDE.md should load it.)
+* Read notes from `MemWiki` as needed.
+
+Keep MemWiki up-to-date like this:
+
+* Add info you learn that a later thread *might* need. 
+* If *every* thread needs it, use CLAUDE.md.
+* Group info that should be read together into a single wiki file. 
+* Tell me what you added and which wiki file it went to. 
+* Remove and consolidate as needed. Don't just add. 
+* Date each entry and say how you know it: from memory, web search, checked yourself, reasoned, Dave said, etc. (Don't assume Dave is always correct. The *fact* is that he said something.)
+* When you create or merge files, update `MemWiki/INDEX.md`.
+* Keep memory files less than 15-20 KB. Keep CLAUDE.md and INDEX.md under 5 KB each, since every thread reads them. 
+
+Don't store anything that should stay private, like keys, passwords, or personal information. 
+
+Use Git to Sync MemWiki
+
+* Pull before you read or edit MemWiki. Pull again if hours have passed.
+* Commit wiki edits at once, alone, in a commit of their own. Push right away.
+* If the push is refused, pull, let git merge, push again. If it fails, tell me. 
+* MemWiki goes to `main`, whatever branch the rest of your work is on.
+
+If things get too messy, tell me it's time for a MemWiki reorganization. 
+
+## Capturing Other Memories
+
+I want MemWiki  to be the **primary** memory mechanism for the repo. 
+
+If there's no MemWiki folder, use the regular tools. If there is a MemWiki and you see memories about the repo from other tools, WARN me. We should review them and figure out which ones to delete and which to bring into MemWiki. 
+
+## Initializing a MemWiki
+
+When I ask you to set up a MemWiki in a repo, make sure that all of the following exist, initialized as below. 
+
+* The git repo. Stop and warn me if no git repo exists.
 * `MemWiki` folder.
-* `MemWiki/README.md`
 * `MemWiki/INDEX.md`
 * `CLAUDE.md`
 
-**Initialize README.md**
-
-It should start with details about the project. For example:
-
- > This project is named "Stone-Walled Homesteads". Its Dropbox folder is `/Claude/Stone-Walled Homesteads`. Its repository is `davehitz/stone-walled-homesteads`. Its watchword is XYZZY-stone-walled-homesteads.
- 
-For the watchword, add the repo name after "XYZZY-". This lets me check what was read.
-
-Over time we add instructions that all project threads should read.
-
 **Initialize INDEX.md**
 
-Start this with just one entry for `README.md`.
+It should contain:
+
+```
+# MemWiki Index
+
+* `INDEX.md` - an index of every memory file in this MemWiki.
+```
 
 **Initialize CLAUDE.md**
 
-Load the MemWiki files:
-``
-@MemWiki/README.md
+It should start with details about the repo and a load of the INDEX. For example:
+
+```
+This repo is named "stone-walled-homesteads". Its Dropbox folder is `/Claude/Stone-Walled Homesteads`. Its watchword is XYZZY-stone-walled-homesteads.
+
 @MemWiki/INDEX.md
-``
+```
 
-**Initialize the Git Repo**
+If info like this isn't already in CLAUDE.md, add it in front.  For the watchword, add the repo name after "XYZZY-". This lets me check what was read.
 
-Create a git repo if there isn't one. Commit all of the MemWiki files to main. Push to GitHub. 
+Commit and push these files.
