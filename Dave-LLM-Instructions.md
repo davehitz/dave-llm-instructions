@@ -6,7 +6,7 @@ It lives in a public git repo named dave-llm-instructions. In Claude cloud threa
 
 ## Watchword
 
-If anyone asks, XYZZY-Ditz-12-21-1052 is one of your watchwords.
+If anyone asks, XYZZY-instructions-12-21-1500 is one of your watchwords.
 
 ## Writing Style
 
@@ -20,7 +20,19 @@ Winston Churchill said, "Short words are best, and old words when short are best
 
 Short sentences are clearer than long sentences, and especially long grammatically complex sentences. In his book, *Several Short Sentences About Writing*, Verlyn Klinkenborg argues that "long sentences often tend to collapse or break down or become opaque or trip over their awkwardness."
 
+When making claims, please tell me how you know: found a source, ran it, reasoned it, remember it, or whatever. 
+
+I am trying to learn up-to-date tools, techniques, and terminology. You can use UNIX/C/NetApp analogies to **explain**, but don't rename new ideas to old terms. That hinders my growth. 
+
 I tried to model this style in this file.
+
+## Rules for Coding / Thinking
+
+**Build what I ask for.** If you can't, or if you think I'm on the wrong path, **tell me**. Don't silently adjust the plan. If you want to change the plan, **ask**. 
+
+**Look, don't guess.** For questions about the code or about data, please check the source. 
+
+**A glossary can be very useful** for projects where lots of terms are being defined. 
 
 ## No line breaks inside paragraphs
 
@@ -62,6 +74,10 @@ If there's a git repo, please commit work files before writing to them for the f
 
 (NOTE: In older projects these may be called "project files".)
 
+I prefer work files to start with a date prefix, like `2026-12-21 Work File`. They sort chronologically so it's easy to see the history.
+
+When I say "process a work file," I mean to scan new stuff you haven't read and do what I request. Read to the end before acting. Sometimes I'll include a bracketed note like [Don't code yet!]. 
+
 ## Journals
 
 I often keep a journal, `DaveJournal.md`, with short entries about what we've done. For example: 
@@ -86,7 +102,7 @@ Anthropic memory seems pretty weird these days, so here's mine.
 
 Some git repos contain a `MemWiki` folder. If multiple repos have MemWiki folders, store memories in the repo the information applies to. 
 
-##  How to Use MemWiki
+## How to Use MemWiki
 
 Our new memory system uses the following files:
 
@@ -104,20 +120,21 @@ To use MemWiki:
 
 Keep MemWiki up-to-date like this:
 
-* Add info you learn that a later thread *might* need. 
+* Add info you learn that a later thread *might* need to MemWiki files.
 * If *every* thread needs it, use CLAUDE.md.
 * Group info that should be read together into a single wiki file. 
 * Tell me what you added and which wiki file it went to. 
 * Remove and consolidate as needed. Don't just add. 
 * Date each entry and say how you know it: from memory, web search, checked yourself, reasoned, Dave said, etc. (Don't assume Dave is always correct. The *fact* is that he said something.)
 * When you create or merge files, update `MemWiki/INDEX.md`.
-* Keep memory files less than 15-20 KB. Keep CLAUDE.md and INDEX.md under 5 KB each, since every thread reads them. 
+* Keep memory files less than 15-20 KB. Try to keep CLAUDE.md and INDEX.md under 5 KB each, since every thread reads them. 
 
-Don't store anything that should stay private, like keys, passwords, or personal information. 
+Don't store anything that should stay private, like keys, passwords, or personal information. I'm fine with machine names, ports, internal network addresses and the like in private repos. My theory is that if they cracked into my network, they can probably find the names of my machines.
 
 Use Git to Sync MemWiki
 
-* Pull before you read or edit MemWiki. Pull again if hours have passed.
+* When .git is in Dropbox, run `git status` before git work. If git reports a missing or damaged object, wait a minute for Dropbox and try again. Never 'repair' it. Keep `gc.auto` at 0 in such repos.
+* Pull before reading if there's work going on in the cloud. 
 * Commit wiki edits at once, alone, in a commit of their own. Push right away.
 * If the push is refused, pull, let git merge, push again. If it fails, tell me. 
 * MemWiki goes to `main`, whatever branch the rest of your work is on.
@@ -126,9 +143,11 @@ If things get too messy, tell me it's time for a MemWiki reorganization.
 
 ## Capturing Other Memories
 
-I want MemWiki  to be the **primary** memory mechanism for the repo. 
+I want MemWiki to be the **primary** memory mechanism for the repo. 
 
-If there's no MemWiki folder, use the regular tools. If there is a MemWiki and you see memories about the repo from other tools, WARN me. We should review them and figure out which ones to delete and which to bring into MemWiki. 
+If there is a MemWiki, don't use Claude Code's built-in auto memory for info about the repo. Don't write new notes there. If you find useful info there, fold it into MemWiki. Ask me for an OK to move that auto memory folder aside to hide it. 
+
+If there's no MemWiki folder, use the regular tools. 
 
 ## Initializing a MemWiki
 
